@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<link rel="stylesheet" href="/styles/main.min.css">
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css">
+
+
+<link rel="icon" href="/favicon.ico" type="image/x-icon">
+
+
+
+<style>:root { --heatmap-color: #39d353; }</style>
+
+
+
+<style>
+  .theme-toggle-sun  { display: flex; }
+  .theme-toggle-moon { display: none; }
+  :root.theme-light .theme-toggle-sun  { display: none; }
+  :root.theme-light .theme-toggle-moon { display: flex; }
+</style>
+
+
+<script>
+  (function () {
+    try {
+      var saved = localStorage.getItem('flavor-theme');
+      var theme = saved || 'dark';
+      if (theme === 'light') {
+        document.documentElement.classList.add('theme-light');
+      }
+    } catch (e) { }
+  })();
+</script>
+  <meta name="generator" content="Gridea Pro 1.3.0-beta.1">
+  <title>希腊的礼物——国际象棋古典技巧用法 | papers·blog</title>
+  
+<meta property="og:title" content="希腊的礼物——国际象棋古典技巧用法" />
+<meta property="og:type" content="article" />
+
+<meta property="og:image" content="https://ts3.tc.mm.bing.net/th/id/OIP-C.sXlzDmhJDgfDRkyMdi4MCQHaEB?r=0&amp;rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" />
+
+
+<meta name="description" content="很多棋文讲希腊的礼物，翻来覆去就是：Bxh7+、Ng5+、三条王的逃跑路线、黑不能有Nf6。 这些内容看多了，背完 checklist，一到实战还是翻车，怎么办？今天我们总结了很少有人说的底层逻辑、边界情况和实战判断模型。 希腊礼物（Greek Gift，古典弃象），典故特洛伊木马，&amp;lt;span style=“&amp;hellip;">
+<link rel="canonical" href="https://strangepapers.github.io/post/rjk2MS/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"希腊的礼物——国际象棋古典技巧用法","url":"https://strangepapers.github.io/post/rjk2MS/","description":"很多棋文讲希腊的礼物，翻来覆去就是：Bxh7+、Ng5+、三条王的逃跑路线、黑不能有Nf6。 这些内容看多了，背完 checklist，一到实战还是翻车，怎么办？今天我们总结了很少有人说的底层逻辑、边界情况和实战判断模型。 希腊礼物（Greek Gift，古典弃象），典故特洛伊木马，\u0026lt;span style=“\u0026hellip;","image":"https://ts3.tc.mm.bing.net/th/id/OIP-C.sXlzDmhJDgfDRkyMdi4MCQHaEB?r=0\u0026rs=1\u0026pid=ImgDetMain\u0026o=7\u0026rm=3","datePublished":"2026-11-30T03:12:22+08:00","dateModified":"2026-11-29T19:32:39+08:00","author":{"@type":"Person","name":"papers·blog"},"publisher":{"@type":"Organization","logo":{"@type":"ImageObject","url":"/images/avatar.png"},"name":"papers·blog"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://strangepapers.github.io","name":"papers·blog","position":1},{"@type":"ListItem","item":"https://strangepapers.github.io/post/rjk2MS/","name":"希腊的礼物——国际象棋古典技巧用法","position":2}]}</script>
+<meta property="og:title" content="希腊的礼物——国际象棋古典技巧用法">
+<meta property="og:description" content="很多棋文讲希腊的礼物，翻来覆去就是：Bxh7+、Ng5+、三条王的逃跑路线、黑不能有Nf6。 这些内容看多了，背完 checklist，一到实战还是翻车，怎么办？今天我们总结了很少有人说的底层逻辑、边界情况和实战判断模型。 希腊礼物（Greek Gift，古典弃象），典故特洛伊木马，&amp;lt;span style=“&amp;hellip;">
+<meta property="og:url" content="https://strangepapers.github.io/post/rjk2MS/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="papers·blog">
+<meta property="og:image" content="https://ts3.tc.mm.bing.net/th/id/OIP-C.sXlzDmhJDgfDRkyMdi4MCQHaEB?r=0&amp;rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:url" content="https://strangepapers.github.io/post/rjk2MS/">
+<meta name="twitter:title" content="希腊的礼物——国际象棋古典技巧用法">
+<meta name="twitter:description" content="很多棋文讲希腊的礼物，翻来覆去就是：Bxh7+、Ng5+、三条王的逃跑路线、黑不能有Nf6。 这些内容看多了，背完 checklist，一到实战还是翻车，怎么办？今天我们总结了很少有人说的底层逻辑、边界情况和实战判断模型。 希腊礼物（Greek Gift，古典弃象），典故特洛伊木马，&amp;lt;span style=“&amp;hellip;">
+<meta name="twitter:image" content="https://ts3.tc.mm.bing.net/th/id/OIP-C.sXlzDmhJDgfDRkyMdi4MCQHaEB?r=0&amp;rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3">
+</head>
+<body class="flavor-theme">
+
+  <header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <div class="top-bar">
+
+      
+      <div class="top-bar__left">
+        
+        <a href="https://strangepapers.github.io" class="site-avatar-link" aria-label="返回首页">
+          <img class="site-avatar" src="/images/theme/头像.png" alt="papers·blog" />
+        </a>
+        
+        <a href="https://strangepapers.github.io" class="site-name-link">papers·blog</a>
+      </div>
+
+      
+      <nav class="top-bar__nav" id="sectionBar">
+        
+        
+        <a class="nav-item" href="/">首页</a>
+        
+        <a class="nav-item" href="/post">博客</a>
+        
+        <a class="nav-item" href="/memos">闪念</a>
+        
+        <a class="nav-item" href="/archives">归档</a>
+        
+        <a class="nav-item" href="/tags">标签</a>
+        
+        <a class="nav-item" href="/post/about">关于</a>
+        
+        
+      </nav>
+
+      
+      <div class="top-bar__right">
+        <button class="btn-icon btn-search search-btn" id="btnSearch" type="button" aria-label="搜索">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button class="btn-icon theme-toggle theme-toggle-sun" id="themeToggleSun" type="button"
+          aria-label="切换到浅色模式">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 1C12.5523 1 13 1.44772 13 2V4C13 4.55228 12.5523 5 12 5C11.4477 5 11 4.55228 11 4V2C11 1.44772 11.4477 1 12 1Z"></path>
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12ZM12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9Z"></path>
+            <path d="M13 20C13 19.4477 12.5523 19 12 19C11.4477 19 11 19.4477 11 20V22C11 22.5523 11.4477 23 12 23C12.5523 23 13 22.5523 13 22V20Z"></path>
+            <path d="M4.22282 4.22289C4.61335 3.83236 5.24651 3.83236 5.63704 4.22289L7.04704 5.63289C7.43756 6.02341 7.43756 6.65658 7.04704 7.0471C6.65651 7.43762 6.02335 7.43762 5.63283 7.0471L4.22282 5.6371C3.8323 5.24658 3.8323 4.61341 4.22282 4.22289Z"></path>
+            <path d="M18.367 16.9529C17.9765 16.5623 17.3433 16.5623 16.9528 16.9529C16.5623 17.3434 16.5623 17.9766 16.9528 18.3671L18.3628 19.7771C18.7533 20.1676 19.3865 20.1676 19.777 19.7771C20.1675 19.3866 20.1675 18.7534 19.777 18.3629L18.367 16.9529Z"></path>
+            <path d="M1 12C1 11.4477 1.44772 11 2 11H4C4.55228 11 5 11.4477 5 12C5 12.5523 4.55228 13 4 13H2C1.44772 13 1 12.5523 1 12Z"></path>
+            <path d="M20 11C19.4477 11 19 11.4477 19 12C19 12.5523 19.4477 13 20 13H22C22.5523 13 23 12.5523 23 12C23 11.4477 22.5523 11 22 11H20Z"></path>
+            <path d="M7.04704 16.9529C7.43756 17.3434 7.43756 17.9766 7.04704 18.3671L5.63704 19.7771C5.24651 20.1676 4.61335 20.1676 4.22282 19.7771C3.8323 19.3866 3.8323 18.7534 4.22283 18.3629L5.63283 16.9529C6.02335 16.5623 6.65651 16.5623 7.04704 16.9529Z"></path>
+            <path d="M19.777 5.6371C20.1675 5.24657 20.1675 4.61341 19.777 4.22289C19.3865 3.83236 18.7533 3.83236 18.3628 4.22289L16.9528 5.63289C16.5623 6.02341 16.5623 6.65658 16.9528 7.0471C17.3433 7.43762 17.9765 7.43762 18.367 7.0471L19.777 5.6371Z"></path>
+          </svg>
+        </button>
+        <button class="btn-icon theme-toggle theme-toggle-moon" id="themeToggleMoon" type="button"
+          aria-label="切换到深色模式">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C10.0222 2 8.08879 2.58649 6.4443 3.6853C4.79981 4.78412 3.51809 6.3459 2.76121 8.17317C2.00433 10.0004 1.8063 12.0111 2.19215 13.9509C2.578 15.8907 3.53041 17.6725 4.92894 19.0711C6.32746 20.4696 8.10929 21.422 10.0491 21.8079C11.9889 22.1937 13.9996 21.9957 15.8268 21.2388C17.6541 20.4819 19.2159 19.2002 20.3147 17.5557C21.4135 15.9112 22 13.9778 22 12C22 11.5955 21.7564 11.2309 21.3827 11.0761C21.009 10.9213 20.5789 11.0069 20.2929 11.2929C19.287 12.2988 17.9226 12.864 16.5 12.864C15.0774 12.864 13.713 12.2988 12.7071 11.2929C11.7012 10.287 11.136 8.92261 11.136 7.5C11.136 6.07739 11.7012 4.71304 12.7071 3.70711C12.9931 3.42111 13.0787 2.99099 12.9239 2.61732C12.7691 2.24364 12.4045 2 12 2ZM7.55544 5.34824C8.27036 4.87055 9.05353 4.51389 9.87357 4.28778C9.39271 5.27979 9.13604 6.37666 9.13604 7.5C9.13604 9.45304 9.91189 11.3261 11.2929 12.7071C12.6739 14.0881 14.547 14.864 16.5 14.864C17.6233 14.864 18.7202 14.6073 19.7122 14.1264C19.4861 14.9465 19.1295 15.7296 18.6518 16.4446C17.7727 17.7602 16.5233 18.7855 15.0615 19.391C13.5997 19.9965 11.9911 20.155 10.4393 19.8463C8.88743 19.5376 7.46197 18.7757 6.34315 17.6569C5.21447 16.538 4.4624 15.1126 4.15372 13.5607C3.84504 12.0089 4.00347 10.4003 4.60897 8.93853C5.21447 7.47672 6.23985 6.22729 7.55544 5.34824Z"></path>
+            <path d="M19 2C19.5523 2 20 2.44772 20 3V4H21C21.5523 4 22 4.44772 22 5C22 5.55228 21.5523 6 21 6H20V7C20 7.55228 19.5523 8 19 8C18.4477 8 18 7.55228 18 7V6H17C16.4477 6 16 5.55228 16 5C16 4.44772 16.4477 4 17 4H18V3C18 2.44772 18.4477 2 19 2Z"></path>
+          </svg>
+        </button>
+        <button class="btn-icon btn-nav-toggle mobile-only" id="btnNavToggle" type="button" aria-label="切换导航">
+          <div class="hamburger" id="hamburger">
+            <span class="hamburger__line hamburger__line--top"></span>
+            <span class="hamburger__line hamburger__line--bottom"></span>
+          </div>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</header>
+
+
+<div class="header-spacer"></div>
+
+<script>
+(function(){
+  var btn = document.getElementById('btnNavToggle');
+  var nav = document.getElementById('sectionBar');
+  var hamburger = document.getElementById('hamburger');
+  if (btn && nav) {
+    btn.addEventListener('click', function(){
+      nav.classList.toggle('top-bar__nav--open');
+      if (hamburger) hamburger.classList.toggle('is-active');
+    });
+    nav.querySelectorAll('.nav-item').forEach(function(item){
+      item.addEventListener('click', function(){
+        nav.classList.remove('top-bar__nav--open');
+        if (hamburger) hamburger.classList.remove('is-active');
+      });
+    });
+  }
+
+  var root = document.documentElement;
+  var applyTheme = function(theme, persist){
+    if (theme === 'light') {
+      root.classList.add('theme-light');
+    } else {
+      root.classList.remove('theme-light');
+    }
+    if (persist) {
+      try { localStorage.setItem('flavor-theme', theme); } catch (e) {}
+    }
+  };
+  document.querySelectorAll('.theme-toggle').forEach(function(el){
+    el.addEventListener('click', function(){
+      applyTheme(root.classList.contains('theme-light') ? 'dark' : 'light', true);
+    });
+  });
+})();
+</script>
+
+  <main class="site-main" role="main">
+    
+<article class="article-container">
+  <header class="article-header">
+    <h1 class="article-title">希腊的礼物——国际象棋古典技巧用法</h1>
+    <div class="article-meta">
+      
+      
+      <a href="/category/acadmic/" class="article-meta__category">acadmic</a>
+      
+      
+      <span class="article-meta__sep">·</span>
+      
+      <span class="article-meta__item">2026-11-30</span>
+      
+      <span class="article-meta__sep">·</span>
+      <span class="article-meta__item">4 分钟阅读</span>
+      
+    </div>
+    
+    <div class="article-header__tags">
+      
+      <a href="//acadmic/" class="tag-pill tag-pill--sm">acadmic</a>
+      
+    </div>
+    
+  </header>
+
+  
+  <div class="article-feature">
+    <img src="https://ts3.tc.mm.bing.net/th/id/OIP-C.sXlzDmhJDgfDRkyMdi4MCQHaEB?r=0&amp;rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" alt="希腊的礼物——国际象棋古典技巧用法" />
+  </div>
+  
+
+  <div class="article-content">
+    <h1 id="heading"></h1>
+<p>很多棋文讲希腊的礼物，翻来覆去就是：<code>Bxh7+</code>、<code>Ng5+</code>、三条王的逃跑路线、黑不能有Nf6。 这些内容看多了，背完 checklist，一到实战还是翻车，怎么办？今天我们总结了很少有人说的底层逻辑、边界情况和实战判断模型。</p>
+<p>希腊礼物（Greek Gift，古典弃象），典故特洛伊木马<span style="font-size: 16px">，</span><span style="color: #333333; font-size: 16px">源于希腊联军为夺回斯巴达王后海伦与特洛伊人交战九年未果，后采用将领奥德修斯的计策：制造巨型木马藏匿士兵并佯装撤退，特洛伊人将木马运入城内，夜间希腊士兵突袭破城</span><span style="font-size: 16px">。</span><strong>用象作为代价，把短易位的国王从安全堡垒里拽出来，依靠子力出动时差制造攻杀或者局面补偿</strong>。白方标准型 <code>Bxh7+</code>，黑镜像版本 <code>...Bxh2+</code>。</p>
+<h2 id="mark-stylebackground-color-ffff00mark">一、它是一类<mark style="background-color: #FFFF00">局面属性</mark></h2>
+<p>绝大多数棋手的误区：把希腊礼物当成一个背好的组合拳，条件打勾就扔象。 传统判断清单：</p>
+<ul>
+<li>象瞄准h7</li>
+<li>马可以跳到g5</li>
+<li>后能快速到h5</li>
+<li>黑没有Nf6</li>
+</ul>
+<p><img src="/post-images/1795951196060196600.png" alt="" /></p>
+<p>但实战里经常出现两种反常识情况：</p>
+<ol>
+<li>上面四条全满足，弃象下去不成立；</li>
+<li>个别条件不满足，但是弃子依然可行。</li>
+</ol>
+<p>这里我总结出更本质的判断标准：</p>
+<blockquote>
+<p>我方王翼子力投入速度 &gt; 黑方防守子力回防速度，并且黑王暴露之后没有稳定安全落脚点。</p>
+</blockquote>
+<p>Nf6只是最常见的防守单元。 举两个实战例子：</p>
+<ul>
+<li>黑有Nf6，但马被牵制、无法移动、马上会被兑掉 → <code>Bxh7+</code> 依然有机会；</li>
+<li><img src="/post-images/1795951307101546600.png" alt="" /></li>
+<li>黑没有Nf6，但黑后、黑车一步就能赶回王翼，或者黑在中心/后翼有直接反击 → 强行弃象等于送子。</li>
+<li></li>
+</ul>
+<p><strong>旧思路是静态打勾；新思路是对比攻防时序差</strong>。</p>
+<h2 id="kg6">二、Kg6不是单一防守，分两种完全不同的对抗模式</h2>
+<p>普通教程只会轻飘飘一句：<code>Kg6</code> 是强手，要小心。 但这里有个关键区分：<strong>轻子型 Kg6 vs 重子协同 Kg6</strong>。</p>
+<ol>
+<li><strong>轻子型 Kg6</strong>：黑王上g6，黑后、重子没法快速跟上。白可以 <code>Qg4</code>、跟进h4-h5 持续追击，主打追王将军、打开线路，白方机会更大，黑只能被动躲闪。</li>
+<li><strong>重子协同 Kg6</strong>：黑后可以快速抵达f6/e5，和王联动，反过来攻击g5白马、白后。这就不再是单纯躲王防守，而是直接转成对攻反打。很多人弃子翻车，根源就是只预判黑躲王，没算到黑可以反手进攻。</li>
+</ol>
+<p>额外补充一个冷门思路：如果提前预判黑会走 <code>Kg6</code>，白不一定非要走 <code>Ng5+</code>，仍存在备选续招。</p>
+<h2 id="heading-1">三、衍生谱系</h2>
+<p>最经典版本：象在d3、马在f3，一步弃象启动。但是实战里变种非常多：</p>
+<ol>
+<li><strong>延迟版希腊礼物</strong> 不第一时间弃象。先处理中心、兑掉黑王翼防守子力，铺垫几步之后再送出 <code>Bxh7+</code>。高手对局里这个远比直接弃象常见。业余玩家大多只会一眼看到斜线就弃。</li>
+<li><strong>无Ng5变形版</strong> 弃象之后不靠马g5将军，改用车、兵配合打开线路。内核不变：引王离开王城，只是抛弃了标准走子顺序。</li>
+<li><strong>非杀型希腊礼物</strong> 很多人默认希腊礼物目标一定是杀王。这是很大的误解。 大量合格的 <code>Bxh7+</code>，本来就不以将死为目标：</li>
+</ol>
+<ul>
+<li>永久性撕碎黑王翼兵型，国王长期不安全；</li>
+<li>逼迫黑重子长期被拴在王翼防守，子力效率极低；</li>
+<li>打开h线，后续车加入进攻，拿到长期局面补偿，之后慢慢找回子力。</li>
+</ul>
+<blockquote>
+<p>杀王只是最优结果，不是必要结果。能弃、杀不掉，但补偿充足，这棋依然可以弃。</p>
+</blockquote>
+<ol start="4">
+<li><strong>伪希腊礼物</strong> 外形看着像 <code>Bxh7+</code>，但是攻防时差对进攻方不利，弃完没有有效补偿，纯送子。</li>
+</ol>
+<h2 id="heading-2">四、跳出三选一的固化思维</h2>
+<p>不吃象 / <code>Kg8</code> / <code>Kg6</code>。防守思路更广：</p>
+<ol>
+<li><strong>主动兑核</strong>：接受弃象 <code>Kxh7 Ng5+</code>，直接兑掉g5进攻马。这套战术的骨架一拆，攻势直接断崖式下滑。很多棋手只会躲王，想不到主动兑换进攻核心子。</li>
+</ol>
+<p><img src="/post-images/1795951603219698900.png" alt="" /></p>
+<ol>
+<li><strong>异地反击</strong>：对方敢弃象，往往意味着中心投入不足。防守方不必死磕王翼，直接在中心或者后翼提速反击，逼迫进攻方回防，进攻链条直接断裂。这是大师对局高频思路，业余圈很少提。</li>
+<li><strong>预防性手段性价比对比</strong> 大家都知道 <code>g6</code> 可以防 <code>Bxh7+</code>，但 <code>g6</code> 本身有代价：弱化f5、h6格。 优先级：<code>Nf6</code>（最优）&gt; <code>Re8</code> / <code>Qe7</code> &gt; <code>g6</code>，不同局面选择不一样，国际象棋中，不存在万能防招。</li>
+</ol>
+<h2 id="heading-3">五、对局决策</h2>
+<p>当你专注于h7，犹豫要不要 <code>Bxh7+</code>，按这个顺序思考：</p>
+<ol>
+<li>目的校验：弃象是为了杀王，还是拿局面补偿？能不能接受杀不掉的局面？</li>
+<li>时差测算：黑方最快几步把重子调回王翼？王后、车多久能参战？</li>
+<li>Kg6校验：如果黑走 <code>Kg6</code>，黑后能不能跟上反打？区分轻子/重子Kg6。</li>
+<li>止损预案：进攻一旦失败，我的子力会不会位置崩盘？有没有兑子、后撤的止损路线？</li>
+<li>备选对比：有没有更稳、收益差不多的走法？</li>
+</ol>
+<p>希腊礼物迷人的地方，从来不是 <code>Bxh7+</code> 这一步华丽弃子。它是一块试金石：区分模板下棋，还是真正看懂国王安全、线路开放、子力调动速度这些底层棋理。</p>
+<p><mark style="background-color: #FFFF00">局面是流动的，和我们的人生一样。</mark></p>
+<p>希望你看到我的笔记后棋力大涨。</p>
+<hr />
+
+  </div>
+
+  
+  <nav class="post-nav">
+    
+    <div class="post-nav-card post-nav-card--empty">
+      <div class="post-nav-card__body">
+        <span class="post-nav-card__label meta-text">上一篇</span>
+        <span class="post-nav-card__empty-text">没有上一篇了~</span>
+      </div>
+    </div>
+    
+    
+    <a href="/post/su-she-nei-tong-guo-pcshe-xiang-tou-de-jian-kong-bao-hu-cheng-xu/" class="post-nav-card post-nav-card--next">
+      <div class="post-nav-card__body">
+        <span class="post-nav-card__label meta-text">下一篇</span>
+        <span class="post-nav-card__title">宿舍内通过PC摄像头的监控保护程序</span>
+      </div>
+      
+      <div class="post-nav-card__img">
+        <img src="https://ts4.tc.mm.bing.net/th/id/OIP-C.0Tvgw-jV3p33p_xC4_CNCAHaEK?r=0&amp;rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3" alt="宿舍内通过PC摄像头的监控保护程序" loading="lazy" />
+      </div>
+      
+      <span class="post-nav-card__arrow">&rarr;</span>
+    </a>
+    
+  </nav>
+
+  
+  
+
+
+</article>
+
+  </main>
+
+  <footer class="site-footer">
+  <div class="footer-inner">
+
+    
+    
+    <nav class="footer-nav" aria-label="页脚导航">
+      
+      <a class="footer-nav__link" href="/">首页</a>
+      
+      <a class="footer-nav__link" href="/post">博客</a>
+      
+      <a class="footer-nav__link" href="/memos">闪念</a>
+      
+      <a class="footer-nav__link" href="/archives">归档</a>
+      
+      <a class="footer-nav__link" href="/tags">标签</a>
+      
+      <a class="footer-nav__link" href="/post/about">关于</a>
+      
+    </nav>
+    
+
+    
+    <div class="footer-social">
+      
+      
+      
+      <a class="footer-social__link" href="/feed.xml" aria-label="RSS">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M6.18 15.64a2.18 2.18 0 110 4.36 2.18 2.18 0 010-4.36zM4 4.44A15.56 15.56 0 0119.56 20h-2.83A12.73 12.73 0 004 7.27V4.44zm0 5.66a9.9 9.9 0 019.9 9.9h-2.83A7.07 7.07 0 004 12.93V10.1z"/>
+        </svg>
+      </a>
+    </div>
+
+    
+    <div class="footer-copyright">
+      <p>&copy; 2026 papers·blog. All rights reserved.</p>
+    </div>
+
+    
+    
+    <div class="footer-custom">
+      到底了~~
+    </div>
+    
+
+    
+    <div class="footer-powered">
+      <span>Powered by <a href="https://gridea.pro" target="_blank" rel="noopener noreferrer">Gridea Pro</a></span>
+    </div>
+
+  </div>
+</footer>
+
+  
+  <div class="search-overlay" id="searchOverlay" style="display:none;">
+  <div class="search-modal">
+    <div class="search-header">
+      <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+        stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="8"></circle>
+        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+      </svg>
+      <input type="text" class="search-input" id="searchInput" placeholder="搜索文章..." autocomplete="off" />
+      <span class="search-kbd">&#8984;K</span>
+      <button class="search-close" id="searchClose" type="button" aria-label="关闭搜索">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<script src="/scripts/search.js"></script>
+  
+
+  
+
+  
+
+  
+
+<script>console.log("\n%c ✦ Gridea Pro v1.3.0-beta.1 %c · Theme: flavor-theme v1.0.0 · https://gridea.pro %c\n","color:#fadfa3;background:#111111;padding:9px 14px;border-radius:4px 0 0 4px;font-weight:500;font-size:12px","color:#e05c00;background:#fff3ec;padding:9px 14px;border-radius:0 4px 4px 0;font-size:11px","")</script>
+</body>
+</html>

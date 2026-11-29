@@ -2,9 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://strangepapers.github.io/</loc>
-    <lastmod>2026-11-27T21:36:00+08:00</lastmod>
+    <lastmod>2026-11-29T19:32:42+08:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://strangepapers.github.io/post/rjk2MS/</loc>
+    <lastmod>2026-11-29T19:32:39+08:00</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://ts3.tc.mm.bing.net/th/id/OIP-C.sXlzDmhJDgfDRkyMdi4MCQHaEB?r=0&amp;rs=1&amp;pid=ImgDetMain&amp;o=7&amp;rm=3</image:loc>
+    </image:image>
   </url>
   <url>
     <loc>https://strangepapers.github.io/post/su-she-nei-tong-guo-pcshe-xiang-tou-de-jian-kong-bao-hu-cheng-xu/</loc>
@@ -26,7 +35,7 @@
   </url>
   <url>
     <loc>https://strangepapers.github.io/post/GjB0gD/</loc>
-    <lastmod>2026-09-03T21:32:22+00:00</lastmod>
+    <lastmod>2026-09-03T21:32:22+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -35,37 +44,43 @@
   </url>
   <url>
     <loc>https://strangepapers.github.io/post/</loc>
-    <lastmod>2026-11-27T21:36:00+08:00</lastmod>
+    <lastmod>2026-11-29T19:32:42+08:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://strangepapers.github.io/memos/</loc>
-    <lastmod>2026-11-27T21:36:00+08:00</lastmod>
+    <lastmod>2026-11-29T19:32:42+08:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://strangepapers.github.io/tags/</loc>
-    <lastmod>2026-11-27T21:36:00+08:00</lastmod>
+    <lastmod>2026-11-29T19:32:42+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://strangepapers.github.io/archives/</loc>
-    <lastmod>2026-11-27T21:36:00+08:00</lastmod>
+    <lastmod>2026-11-29T19:32:42+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://strangepapers.github.io/tag/acadmic/</loc>
+    <lastmod>2026-11-29T19:32:42+08:00</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://strangepapers.github.io/tag/tech/</loc>
-    <lastmod>2026-11-27T21:36:00+08:00</lastmod>
+    <lastmod>2026-11-29T19:32:42+08:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
     <loc>https://strangepapers.github.io/links/</loc>
-    <lastmod>2026-11-27T21:36:00+08:00</lastmod>
+    <lastmod>2026-11-29T19:32:42+08:00</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.3</priority>
   </url>
